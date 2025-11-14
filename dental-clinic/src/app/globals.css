@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #040b17;
+  --foreground: #f9fbff;
+  --muted: #1b2334;
+  --muted-foreground: #a4b3d5;
+  --accent: #8cbefa;
+  --accent-strong: #5ca8ff;
+  --border: rgba(140, 190, 250, 0.28);
+  --glass: rgba(13, 24, 45, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background: radial-gradient(circle at top left, rgba(92, 168, 255, 0.16), transparent 55%),
+    radial-gradient(circle at top right, rgba(103, 63, 240, 0.12), transparent 50%),
+    radial-gradient(circle at 60% 80%, rgba(54, 207, 199, 0.12), transparent 45%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  scroll-behavior: smooth;
+}
+
+@theme inline {
+  --color-background: transparent;
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+::selection {
+  background: rgba(92, 168, 255, 0.4);
+  color: #071024;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(92, 168, 255, 0.55), rgba(121, 94, 255, 0.4));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
